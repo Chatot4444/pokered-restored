@@ -4227,7 +4227,7 @@ GetDamageVarsForPlayerAttack:
 	jr nz, .notStomp
 	ld a, [wEnemyMonMinimized]
 	and a
-	jr nz, .notStomp
+	jr z, .notStomp  ; thank you to MisterTobias for finding the error here
 	sla d  ; if using stomp and opponent is minimized, double base power
 .notStomp
 	ld hl, wEnemyMonDefense
